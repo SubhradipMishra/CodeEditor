@@ -14,7 +14,7 @@ import HomePage from "./components/Homepage";
 function App() {
   const [sessionLoading, setSessionLoading] = useState(true);
   const [session, setSession] = useState(null);
-
+const API_URL = import.meta.env.VITE_API_URL;
   useEffect(() => {
     getSession();
   }, []);
@@ -23,7 +23,7 @@ function App() {
     try {
       setSessionLoading(true);
       const { data } = await axios.get(
-        "http://localhost:4000/api/auth/session",
+        `${API_URL}/api/auth/session`,
         { withCredentials: true }
       );
       setSession(data);
