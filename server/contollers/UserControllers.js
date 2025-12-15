@@ -30,7 +30,6 @@ export const login = async (req, res) => {
     if (userFound.password !== password)
       return res.status(403).json({ message: "Password does not match!" });
 
-    // JWT payload
     const payload = {
       id: userFound._id,
       fullname: userFound.fullname,
@@ -38,35 +37,41 @@ export const login = async (req, res) => {
       role: userFound.role || "user",
     };
 
-    // Sign token
     const token = jwt.sign(payload, process.env.JWT_SECRET, {
       expiresIn: "7d",
     });
 
-    // Send token in cookie
-    res.cookie("accessToken", token, { httpOnly: true });
+    // Send token in cookie with cross-origin support
+    res.cookie("accessToken", token, {
+      httpOnly: true,
+      secure: true,       // HTTPS required
+      sameSite: "none",   // cross-origin allowed
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
+
     res.status(200).json({ message: "Successfully logged in!", token });
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }
 };
 
-
-export const getSession =  async (req,res)=>{
-  try{
-
-
-    return res.json(req.user)
+// GET SESSION
+export const getSession = async (req, res) => {
+  try {
+    return res.status(200).json(req.user);
+  } catch (err) {
+    return res.status(500).json({ message: "Failed to get session..." });
   }
-  catch(err){
-    return res.status(500).json({message:"Failed to get session..."})
-  }
-}
+};
 
+// LOGOUT
 export const logout = (req, res) => {
   try {
-    // Clear the accessToken cookie
-    res.clearCookie("accessToken", { httpOnly: true });
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+    });
     return res.status(200).json({ message: "Successfully logged out!" });
   } catch (err) {
     return res.status(500).json({ message: err.message });
