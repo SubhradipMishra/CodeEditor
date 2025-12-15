@@ -1,0 +1,23 @@
+{
+  "title": "Valid Parentheses",
+  "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. An input string is valid if open brackets are closed by the same type of brackets and in the correct order.",
+  "difficulty": "Easy",
+  "constraints": "1 <= s.length <= 10^4\ns consists of parentheses only: '()', '{}', '[]'.",
+  "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool isValid(string s) {\n    // Write your code here\n    stack<char> st;\n    for(char c : s) {\n        if(c == '(' || c == '[' || c == '{') {\n            st.push(c);\n        } else {\n            if(st.empty()) return false;\n            char top = st.top();\n            st.pop();\n            if((c == ')' && top != '(') ||\n               (c == ']' && top != '[') ||\n               (c == '}' && top != '{')) return false;\n        }\n    }\n    return st.empty();\n}\n\nint main() {\n    int t;\n    cin >> t;\n    cin.ignore();\n    while(t--) {\n        string s;\n        getline(cin, s);\n        cout << (isValid(s) ? \"true\" : \"false\") << endl;\n    }\n    return 0;\n}",
+  "tags": ["Stack", "String", "Data Structures"],
+  "company": ["Amazon", "Google", "Facebook"],
+  "hints": "Use a stack to keep track of opening brackets. Pop from the stack when you find a closing bracket and check if it matches.",
+  "publicTestCases": [
+    { "input": "3\n()[]{}\n([{}])\n(]", "expectedOutput": "true\ntrue\nfalse" }
+  ],
+  "testCases": [
+    { "input": "3\n()[]{}\n([{}])\n(]", "expectedOutput": "true\ntrue\nfalse" },
+    { "input": "1\n((()))", "expectedOutput": "true" },
+    { "input": "1\n({[)]}", "expectedOutput": "false" },
+    { "input": "1\n", "expectedOutput": "true" },
+    { "input": "1\n[({})]", "expectedOutput": "true" },
+    { "input": "1\n(((((((((((", "expectedOutput": "false" },
+    { "input": "1\n([{}{}()[]])", "expectedOutput": "true" },
+    { "input": "1\n){", "expectedOutput": "false" }
+  ]
+}

@@ -1,0 +1,4 @@
+/* CodeEditor.css */
+.transition-max-h {
+  transition: max-height 280ms ease-in-out;
+}
